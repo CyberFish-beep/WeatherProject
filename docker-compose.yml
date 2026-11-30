@@ -1,0 +1,21 @@
+
+services:
+  weather-service:
+    build: ./services/weather-service
+    ports:
+      - "5001:5000"
+
+  planner-service:
+    build: ./services/planner-service
+    ports:
+      - "5002:5000"
+    depends_on:
+      - weather-service
+
+  api-gateway:
+    build: ./gateway
+    ports:
+      - "5003:5000"
+    depends_on:
+      - weather-service
+      - planner-service
